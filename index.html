@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebDroidLite - Home</title>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Poppins:wght@400;500;600&display=swap' rel='stylesheet'>
+    <link href="https://raw.githubusercontent.com/solodroidev/content/uploads/images/webdroidlite/favicon.png" type="image/x-icon" rel="icon">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style type="text/css">
+        /* Material 3 Color Palette & Custom Colors */
+        :root {
+            --m3-surface: #F3F4F9;
+            --m3-surface-container: #FFFFFF;
+            --m3-primary: #005FB0;
+            --m3-on-primary: #FFFFFF;
+            --m3-primary-container: #D6E3FF;
+            --m3-on-primary-container: #001B3E;
+            --m3-secondary-container: #E1E2EC;
+            --m3-on-secondary-container: #191C1E;
+            --m3-outline: #C4C7CF;
+            
+            /* Custom Brand Color (#E8B930) */
+            --brand-yellow: #F9A825;
+            --on-brand-yellow: #1C1B1F; 
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: var(--m3-surface);
+            padding-top: 80px; 
+            color: #191C1E;
+        }
+
+        /* Fixed Header Nav Bar */
+        .m3-navbar {
+            background-color: #FFFFFF;
+            height: 64px;
+            display: flex;
+            align-items: center; 
+            padding: 0 8px; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            padding: 12px; 
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--on-brand-yellow);
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            margin-right: 4px;
+        }
+
+        .menu-btn:active { background-color: rgba(0,0,0,0.1); }
+
+        .navbar-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--on-brand-yellow);
+            line-height: 1;
+        }
+
+        /* Navigation Drawer */
+        .offcanvas {
+            border-top-right-radius: 28px;
+            border-bottom-right-radius: 28px;
+            background-color: var(--m3-surface-container);
+            width: 300px !important;
+        }
+
+        .drawer-header {
+            padding: 24px 16px 12px 16px;
+            font-weight: 600;
+            color: var(--on-brand-yellow);
+        }
+
+        .drawer-item {
+            margin: 4px 12px;
+            padding: 12px 16px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #44474E;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .drawer-item:hover { background-color: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
+        .drawer-item i { font-size: 22px; }
+
+        /* Content Cards */
+        .card {
+            border: none;
+            background-color: var(--m3-surface-container);
+            border-radius: 28px;
+            margin-bottom: 16px;
+            padding: 8px;
+            box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-body h4 {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #191C1E;
+        }
+
+        /* REVISI BUTTON PRIMARY KE WARNA BRAND */
+        .btn {
+            border-radius: 100px;
+            padding: 10px 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            margin-right: 4px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { 
+            background-color: var(--brand-yellow) !important; 
+            color: var(--on-brand-yellow) !important; 
+        }
+
+        .btn-primary:hover {
+            filter: brightness(0.9);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-success { background-color: #006D39; color: white; }
+        .btn-danger { background-color: #BA1A1A; color: white; }
+        .btn-info { background-color: #00668B; color: white; }
+        .btn-warning { background-color: #7A5900; color: white; }
+
+        /* Extra Features List */
+        .list-group-item {
+            border: none;
+            border-bottom: 1px solid var(--m3-outline);
+            padding: 16px;
+            background: transparent;
+        }
+
+        .list-group-item:hover { background-color: var(--m3-primary-container); }
+
+        .item-url {
+            font-size: 11px;
+            color: var(--m3-primary);
+            word-break: break-all;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background-color: var(--m3-secondary-container);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--m3-primary);
+        }
+
+        iframe, audio { border-radius: 20px; width: 100%; margin-top: 10px; }
+        img { border-radius: 24px; }
+    </style>
+</head>
+<body class="container">
+
+    <header class="m3-navbar">
+        <button class="menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#m3Drawer">
+            <i class="material-icons-round">menu</i>
+        </button>
+        <span class="navbar-title">WebDroidLite</span>
+    </header>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="m3Drawer">
+        <div class="drawer-header">WebDroidLite Menu</div>
+        <div class="offcanvas-body p-0">
+            <a href="./" class="drawer-item"><i class="material-icons-round">home</i> Home</a>
+            <a href="https://codecanyon.net/user/solodroid/portfolio" target="_blank" class="drawer-item"><i class="material-icons-round">shopping_bag</i> Codecanyon Portfolio</a>
+            <a href="https://www.solodroid.co.id/" target="_blank" class="drawer-item"><i class="material-icons-round">language</i> Solodroid Website</a>
+            <hr class="mx-3 my-2">
+            <a href="mailto:help.solodroid@gmail.com" class="drawer-item"><i class="material-icons-round">support_agent</i> Contact Support</a>
+            <a href="https://solodroid.net/?target=url-checker" class="drawer-item"><i class="material-icons-round">info</i> Test my url</a>
+        </div>
+    </div>
+
+    <div class="card mt-2">
+        <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+                <img style="border-radius: 12px;" width="42" height="42" src="https://raw.githubusercontent.com/solodroidev/content/uploads/images/webdroidlite/logo.png">
+                <div class="ms-3">
+                    <!-- <h4 class="mb-0">WebdroidLite</h4> -->
+                    <div class="small">Lightweight Android WebView App - Single Page Website</div>
+                </div>
+            </div>
+            <img src="https://raw.githubusercontent.com/solodroidev/content/uploads/images/webdroidlite/header.jpg" width="100%" class="mb-3">
+            <p class="card-text">Welcome to <b>WebdroidLite - Lightweight Android WebView App - Single Page Website</b>. This template is avaiable on <b>Codecanyon</b> officially </p>
+            <a href="https://codecanyon.net/category/mobile/android?term=solodroid" class="btn btn-primary">Purchase now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>INTRODUCTION</h4>
+            <p class="card-text">
+                <b>WebDroidLite</b> is a lightweight Android WebView app designed to quickly convert your single page website into a native Android application. With simple configuration and an easy setup process, you can load your website inside a clean and minimal Android app using Android Studio.
+            </p>
+            <p class="card-text">
+                Built with a clean and well-structured codebase, WebDroidLite is easy to customize and suitable for both beginners and experienced developers. It is an ideal solution for blogs, landing pages, company profiles, or other simple web-based projects that only require a single page WebView.
+            </p>
+            <a href="https://codecanyon.net/category/mobile/android?term=solodroid" class="btn btn-primary">Purchase now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>URL CHECK</h4>
+            <p class="card-text">Check and test your website or any web page via url</p>
+            <a href="https://www.google.com/?target=url-checker">
+                <button type="button" class="btn btn-primary">Test my url</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>WEB SEARCH</h4>
+            <p class="card-text">Find any web page via Google search or other search engine and check it out.</p>
+            <a href="https://www.google.com/"><button type="button" class="btn btn-success">Google</button></a>
+            <a href="https://www.yahoo.com/"><button type="button" class="btn btn-primary">Yahoo</button></a>
+            <a href="https://www.bing.com/"><button type="button" class="btn btn-danger">Bing</button></a>
+            <a href="https://www.baidu.com/"><button type="button" class="btn btn-info">Baidu</button></a>
+            <a href="https://www.ask.com/"><button type="button" class="btn btn-warning">Ask</button></a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>VIDEO</h4>
+            <p class="card-text">Play video and auto fullscreen in landscape mode on click toggle fullscreen button.</p>
+            <iframe height="180px" src="https://www.youtube.com/embed/2JyGBG9dUmw?si=cInNPscEBf2dh6eK" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>AUDIO</h4>
+            <p class="card-text">Play audio and turn up the volume.</p>
+            <audio controls controlsList="nodownload">
+                <source src="https://raw.githubusercontent.com/solodroidev/content/uploads/audio/mp3/Inspiring%20and%20Uplifting%20Acoustic%20Travel%20Upbeat%20Background_02.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>DOWNLOAD & UPLOAD</h4>
+            <p class="card-text">Check and test download and upload features.</p>
+            <a href="https://download.samplelib.com/mp3/sample-15s.mp3"><button class="btn btn-success">Download</button></a>
+            <a href="https://www.file.io/"><button class="btn btn-primary">Upload</button></a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>EXTRA FEATURES</h4>
+            <p class="card-text">You can add a link to your html file to run external app to perform certain action, e.g : send email, sms or call someone.</p>
+            
+            <div class="list-group">
+                <a href="mailto:someone@example.com?subject=Hello" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">email</i></div>
+                        <div>
+                            <div class="fw-bold">Email</div>
+                            <span class="item-url">mailto:someone@example.com?subject=Hello</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="tel:+628123456789" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">phone</i></div>
+                        <div>
+                            <div class="fw-bold">Phone</div>
+                            <span class="item-url">tel:+628123456789</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="sms:+628123456789" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">message</i></div>
+                        <div>
+                            <div class="fw-bold">SMS</div>
+                            <span class="item-url">sms:+628123456789</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://api.whatsapp.com/send?phone=628981234567&text=Hello%20World!!" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">chat_bubble</i></div>
+                        <div>
+                            <div class="fw-bold">WhatsApp</div>
+                            <span class="item-url">https://api.whatsapp.com/send?phone=628981234567&text=Hello%20World!!</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=l-epKcOA7RQ" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">play_circle_filled</i></div>
+                        <div>
+                            <div class="fw-bold">YouTube Video</div>
+                            <span class="item-url">https://www.youtube.com/watch?v=l-epKcOA7RQ</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://play.google.com/store/apps/details?id=com.whatsapp" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">shop</i></div>
+                        <div>
+                            <div class="fw-bold">Google Play Link</div>
+                            <span class="item-url">https://play.google.com/store/apps/details?id=com.whatsapp</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://maps.google.com/" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">place</i></div>
+                        <div>
+                            <div class="fw-bold">Geolocation</div>
+                            <span class="item-url">https://maps.google.com/</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="geo:0,0?q=Envato" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">map</i></div>
+                        <div>
+                            <div class="fw-bold">Map Search</div>
+                            <span class="item-url">geo:0,0?q=Envato</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://envato.com/?target=external" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">trending_up</i></div>
+                        <div>
+                            <div class="fw-bold">Open Link (External Web Browser)</div>
+                            <span class="item-url">https://envato.com/?target=external</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://envato.com/?target=internal" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">trending_down</i></div>
+                        <div>
+                            <div class="fw-bold">Open Link (Internal WebView App)</div>
+                            <span class="item-url">https://envato.com/?target=internal</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://google.com/?rewarded=show" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">emoji_events</i></div>
+                        <div>
+                            <div class="fw-bold">Show Rewarded Ad</div>
+                            <span class="item-url">https://google.com/?rewarded=show</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://google.com/?rewarded=reset" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">close</i></div>
+                        <div>
+                            <div class="fw-bold">Reset Rewarded Ad</div>
+                            <span class="item-url">https://google.com/?rewarded=reset</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://google.com/?interstitial=show" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">ad_units</i></div>
+                        <div>
+                            <div class="fw-bold">Interstitial Ad</div>
+                            <span class="item-url">https://google.com/?interstitial=show</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/solodroidev/webdroidx/main/images/header.jpg?target=image" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">image</i></div>
+                        <div>
+                            <div class="fw-bold">Open Image</div>
+                            <span class="item-url">https://raw.githubusercontent.com/solodroidev/webdroidx/main/images/header.jpg?target=image</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://download.samplelib.com/mp3/sample-15s.mp3?target=audio" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">music_note</i></div>
+                        <div>
+                            <div class="fw-bold">Open Audio</div>
+                            <span class="item-url">https://download.samplelib.com/mp3/sample-15s.mp3?target=audio</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4?target=video" class="list-group-item list-group-item-action">
+                    <div class="d-flex">
+                        <div class="icon-box"><i class="material-icons-round">ondemand_video</i></div>
+                        <div>
+                            <div class="fw-bold">Open Video</div>
+                            <span class="item-url">http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4?target=video</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center p-4 small text-secondary">
+        WebDroidLite © 2026 • Solodroid Developer
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
